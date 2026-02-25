@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Math in jQuery</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .container {
+            border: 1px solid #999;
+            padding: 20px;
+            width: 700px;
+        }
+
+        label {
+            font-size: 18px;
+            margin-right: 10px;
+        }
+
+        input, select {
+            padding: 5px;
+            font-size: 16px;
+            width: 180px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 5px 15px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            display: none; /* Hidden initially */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Math in jQuery</h1>
+    <p>Using the jQuery library, create a web page that will execute a simple math application.</p>
+
+    <div class="container">
+
+        <label>First Number:</label>
+        <input type="number" id="firstNumber">
+
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="/">/</option>
+            <option value="*">*</option>
+        </select>
+
+        <label>Second Number:</label>
+        <input type="number" id="secondNumber">
+
+        <br>
+
+        <button id="solveBtn">Solve</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#solveBtn").click(function() {
+
+                let first = parseFloat($("#firstNumber").val());
+                let second = parseFloat($("#secondNumber").val());
+                let operator = $("#operator").val();
+                let result;
+
+                // Validate input
+                if (isNaN(first) || isNaN(second)) {
+                    $("#result").text("Please enter valid numbers.")
+                                .show();
+                    return;
+                }
+
+                // Perform calculation
+                switch(operator) {
+                    case "+":
+                        result = first + second;
+                        break;
+                    case "-":
+                        result = first - second;
+                        break;
+                    case "*":
+                        result = first * second;
+                        break;
+                    case "/":
+                        if (second === 0) {
+                            $("#result").text("Cannot divide by zero.")
+                                        .show();
+                            return;
+                        }
+                        result = first / second;
+                        break;
+                }
+
+                // Show result only after clicking Solve
+                $("#result").text("Result: " + result)
+                            .show();
+            });
+
+        });
+    </script>
+
+</body>
+</html>
